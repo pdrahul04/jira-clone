@@ -1,0 +1,121 @@
+Publish.taskCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: move;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+.taskCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+.dragging {
+  opacity: 0.5;
+  transform: rotate(5deg) scale(0.95);
+  z-index: 1000;
+}
+.taskHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.taskType {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.typeIcon {
+  font-size: 14px;
+}
+.taskKey {
+  font-size: 11px;
+  color: #6b7280;
+  font-weight: 600;
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.taskPriority {
+  display: flex;
+  align-items: center;
+}
+.priorityIcon {
+  font-size: 12px;
+  cursor: help;
+}
+.taskTitle {
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.taskDescription {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.taskFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.taskMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.storyPoints,
+.assignee {
+  font-size: 11px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.labels {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.label {
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.labelMore {
+  font-size: 10px;
+  color: #6b7280;
+  font-weight: 500;
+}
+.taskActions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.taskCard:hover .taskActions {
+  opacity: 1;
+}
+.actionButton {
+  background: none;
+  border: none;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+}
+.actionButton:hover {
+  background: #f3f4f6;
+}

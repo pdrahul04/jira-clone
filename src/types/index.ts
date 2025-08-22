@@ -17,9 +17,6 @@ export interface Project extends BaseEntity {
   isActive: boolean;      // Can archive projects
 }
 
-// Task statuses for our boards
-export type TaskStatus = 'todo' | 'in-progress' | 'done';
-
 // Basic task interface (we'll expand this later)
 export interface Task extends BaseEntity {
   title: string;
@@ -35,4 +32,130 @@ export interface CreateProjectRequest {
   key: string;
   type: ProjectType;
   description?: string;
+}
+
+// Enhanced task priority
+export type TaskPriority = 'low' | 'medium' | 'high';
+
+// Task types for different project workflows
+export type TaskType = 'story' | 'task' | 'bug' | 'epic' | 'subtask';
+
+// Enhanced task status for different project types
+export type TaskStatus = 'backlog' | 'todo' | 'in-progress' | 'review' | 'done';
+
+// Story points for estimation
+export type StoryPoints = 1 | 2 | 3 | 5 | 8 | 13 | 21;
+
+// Enhanced Task interface
+export interface Task extends BaseEntity {
+  title: string;
+  description?: string;
+  status: TaskStatus;
+  projectId: string;
+  
+  // Task details
+  type: TaskType;
+  priority: TaskPriority;
+  storyPoints?: StoryPoints;
+  
+  // Assignment and tracking
+  assigneeId?: string;
+  reporterId?: string;
+  
+  // Sprint management (for Scrum projects)
+  sprintId?: string;
+  
+  // Task relationships
+  parentTaskId?: string; // For subtasks
+  blockingTaskIds?: string[]; // Tasks this blocks
+  
+  // Metadata
+  labels?: string[];
+  estimatedHours?: number;
+  loggedHours?: number;
+  dueDate?: Date;
+}
+
+// Sprint interface for Scrum projects
+export interface Sprint extends BaseEntity {
+  name: string;
+  projectId: string;
+  goal?: string;
+  
+  // Sprint timing
+  startDate: Date;
+  endDate: Date;
+  
+  // Sprint state
+  state: 'future' | 'active' | 'closed';
+  
+  // Sprint metrics
+  totalStoryPoints?: number;
+  completedStoryPoints?: number;
+}
+
+// Task creation request
+export interface CreateTaskRequest {
+  title: string;
+  description?: string;
+  projectId: string;
+  type: TaskType;
+  priority?: TaskPriority;
+  storyPoints?: StoryPoints;
+  assigneeId?: string;
+  sprintId?: string;
+  parentTaskId?: string;
+  labels?: string[];
+  dueDate?: Date;
+}
+
+// Task update request
+export interface UpdateTaskRequest {
+  title?: string;
+  description?: string;
+  status?: TaskStatus;
+  type?: TaskType;
+  priority?: TaskPriority;
+  storyPoints?: StoryPoints;
+  assigneeId?: string;
+  sprintId?: string;
+  labels?: string[];
+  estimatedHours?: number;
+  loggedHours?: number;
+  dueDate?: Date;
+}
+
+// Task board column configuration
+export interface BoardColumn {
+  id: string;
+  title: string;
+  status: TaskStatus;
+  color: string;
+  order: number;
+  wip?: number; // Work in progress limit
+}
+
+// Task filters
+export interface TaskFilters {
+  search?: string;
+  assigneeId?: string;
+  type?: TaskType;
+  priority?: TaskPriority;
+  status?: TaskStatus;
+  sprintId?: string;
+  labels?: string[];
+  hasStoryPoints?: boolean;
+}
+
+// Drag and drop interfaces
+export interface DragItem {
+  id: string;
+  type: string;
+  sourceStatus: TaskStatus;
+  sourceIndex: number;
+}
+
+export interface DropResult {
+  targetStatus: TaskStatus;
+  targetIndex: number;
 }
